@@ -60,6 +60,11 @@
     return head('whyTrain', d, d.intro) + cards(d.items);
   };
 
+  R.urban = function (d) {
+    if (!has(d.items)) return '';
+    return head('urban', d, d.intro) + draftNote(d.draftNote) + cards(d.items);
+  };
+
   R.services = function (d) {
     if (!has(d.items)) return draft ? head('services', d) + draftNote(d.draftNote) : '';
     return head('services', d, d.intro) + draftNote(d.draftNote) + cards(d.items);
@@ -67,11 +72,24 @@
 
   R.process = function (d) {
     if (!has(d.steps)) return '';
+    var main = d.steps.filter(function (st) { return !st.alt; });
+    var alts = d.steps.filter(function (st) { return st.alt; });
+    function price(st) {
+      if (!has(st.price)) return '';
+      return '<p class="step__price"><span class="visually-hidden">מחיר: </span><bdi>' + esc(st.price) + '</bdi>' +
+        (has(st.priceNote) ? '<small>' + esc(st.priceNote) + '</small>' : '') + '</p>';
+    }
+    function card(st, marker, cls) {
+      return '<li class="step' + cls + '">' + price(st) + marker + '<h3>' + esc(st.title) + '</h3><p>' + esc(st.text) + '</p></li>';
+    }
     return head('process', d, d.intro) +
-      '<ol class="steps">' + d.steps.map(function (st, i) {
-        return '<li class="step"><span class="step__num" aria-hidden="true">' + (i + 1) + '</span><h3>' + esc(st.title) + '</h3><p>' + esc(st.text) + '</p></li>';
+      '<ol class="steps">' + main.map(function (st, i) {
+        return card(st, '<span class="step__num" aria-hidden="true">' + (i + 1) + '</span>', '');
       }).join('') + '</ol>' +
-      '<div class="section__cta"><a class="btn btn--wa" href="' + waUrl + '"' + newTab + '>' + icon('whatsapp') + '<span>מתחילים בשיחת היכרות</span>' + newTabSr + '</a></div>';
+      (alts.length ? '<ul class="steps steps--alt">' + alts.map(function (st) {
+        return card(st, '<span class="step__label">' + esc(st.label || 'מסלול נוסף') + '</span>', ' step--alt');
+      }).join('') + '</ul>' : '') +
+      '<div class="section__cta"><a class="btn btn--wa" href="' + waUrl + '"' + newTab + '>' + icon('whatsapp') + '<span>מתחילים בשיחת היכרות חינם</span>' + newTabSr + '</a></div>';
   };
 
   R.about = function (d) {
