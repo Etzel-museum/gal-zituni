@@ -3,141 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- למחוק את השורה הבאה כשהאתר מוכן לפרסום (היא מונעת מגוגל לאנדקס טיוטה) -->
   <meta name="robots" content="noindex">
-  <title>גל זיתוני | מאמן כלבים בתל אביב</title>
-  <meta name="description" content="גל זיתוני – מאמן בעלי כלבים עירוניים בתל אביב. אימון גורים, הליכה ברצועה, איזון ובעיות התנהגות – חיים טובים יותר עם הכלב שלכם. לשיחת היכרות בוואטסאפ.">
-  <!-- תצוגה מקדימה בשיתוף (וואטסאפ, פייסבוק). הכתובות חייבות להיות מלאות.
-       אם כתובת האתר משתנה – לעדכן כאן. התמונה נוצרת ע"י tools/make-share-image.ps1 -->
-  <link rel="canonical" href="https://etzel-museum.github.io/gal-zituni/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://etzel-museum.github.io/gal-zituni/">
-  <meta property="og:site_name" content="גל זיתוני – מאמן כלבים">
-  <meta property="og:title" content="גל זיתוני | מאמן כלבים בתל אביב">
-  <meta property="og:description" content="חיים טובים יותר עם הכלב שלכם. לשיחת היכרות בוואטסאפ.">
-  <meta property="og:image" content="https://etzel-museum.github.io/gal-zituni/images/share.jpg">
-  <meta property="og:image:secure_url" content="https://etzel-museum.github.io/gal-zituni/images/share.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="הלוגו של גל זיתוני – אדם מטייל עם כלב על רקע שמש כתומה – והכיתוב: מאמן בעלי כלבים עירוניים בתל אביב">
-  <meta property="og:locale" content="he_IL">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1f4d3a">
-  <link rel="icon" href="images/logo-mark.jpg">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <title>האתר עבר לכתובת חדשה | גל זיתוני – מאמן כלבים</title>
+  <link rel="canonical" href="https://gal-dog-training.github.io/">
+  <!-- האתר של גל עבר ל-gal-dog-training.github.io. הדף הזה מעביר לשם כל קישור ישן, כולל הנתיב והעוגן (#). -->
+  <script>
+    (function () {
+      var rest = location.pathname.replace(/^\/gal-zituni/, '') || '/';
+      location.replace('https://gal-dog-training.github.io' + rest + location.search + location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://gal-dog-training.github.io/"></noscript>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #143528; color: #fff;
+      font-family: Arial, sans-serif; text-align: center; padding: 24px; }
+    a { color: #f5ae45; font-weight: 700; }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
-
-  <header class="site-header" id="top">
-    <div class="container header__inner">
-      <a class="brand" href="#top" aria-label="גל זיתוני – מאמן כלבים, חזרה לראש הדף">
-        <span class="brand__icon" data-icon="paw" aria-hidden="true"></span>
-        <span class="brand__text">
-          <span class="brand__name" data-bind="business.name"></span>
-          <span class="brand__title" data-bind="business.title"></span>
-        </span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-        <span class="visually-hidden">תפריט ניווט</span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
-        <ul class="site-nav__list"></ul>
-      </nav>
-
-      <a class="btn btn--wa btn--sm header__cta" data-wa href="#contact">
-        <span data-icon="whatsapp" aria-hidden="true"></span>
-        <span>וואטסאפ</span>
-        <span class="visually-hidden">(נפתח בחלון חדש)</span>
-      </a>
-    </div>
-  </header>
-
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__slides" aria-hidden="true"></div>
-    <div class="hero__overlay" aria-hidden="true"></div>
-    <div class="container hero__content">
-      <p class="hero__eyebrow" data-bind="hero.eyebrow"></p>
-      <h1 class="hero__title" id="hero-title">
-        <span data-bind="hero.title"></span>
-        <span class="hero__accent" data-bind="hero.titleAccent"></span>
-      </h1>
-      <p class="hero__subtitle" data-bind="hero.subtitle"></p>
-      <div class="hero__actions">
-        <a class="btn btn--wa btn--lg" data-wa href="#contact">
-          <span data-icon="whatsapp" aria-hidden="true"></span>
-          <span data-bind="hero.primaryCta"></span>
-          <span class="visually-hidden">(נפתח בחלון חדש)</span>
-        </a>
-        <a class="btn btn--ghost btn--lg" href="#process" data-bind="hero.secondaryCta"></a>
-      </div>
-    </div>
-    <button class="hero__pause" type="button" aria-pressed="false">
-      <span class="hero__pause-icon" data-icon="pause" aria-hidden="true"></span>
-      <span class="hero__pause-label">עצירת החלפת התמונות</span>
-    </button>
-  </section>
-
-  <main id="main" tabindex="-1">
-    <!-- החלקים נבנים אוטומטית מתוך js/content.js -->
+  <main>
+    <h1>האתר עבר לכתובת חדשה</h1>
+    <p>אם לא הועברתם אוטומטית: <a href="https://gal-dog-training.github.io/">gal-dog-training.github.io</a></p>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer__inner">
-      <div>
-        <p class="footer__brand"><span data-bind="business.name"></span> · <span data-bind="business.title"></span></p>
-        <p class="footer__phone"><a data-tel href="#"><span data-bind="business.phoneDisplay"></span></a></p>
-      </div>
-      <ul class="footer__social social" aria-label="רשתות חברתיות וקישורים"></ul>
-      <ul class="footer__links">
-        <li><a href="accessibility.html">הצהרת נגישות</a></li>
-        <li><a href="#top">חזרה למעלה</a></li>
-      </ul>
-      <p class="footer__copy">© <span class="js-year"></span> <span data-bind="business.name"></span>. כל הזכויות שמורות.</p>
-    </div>
-  </footer>
-
-  <a class="wa-float" data-wa href="#contact" aria-label="שליחת הודעת וואטסאפ לגל (נפתח בחלון חדש)">
-    <span data-icon="whatsapp" aria-hidden="true"></span>
-  </a>
-
-  <!-- תפריט נגישות -->
-  <div class="a11y">
-    <button class="a11y__toggle" type="button" aria-expanded="false" aria-controls="a11y-panel">
-      <span data-icon="accessibility" aria-hidden="true"></span>
-      <span class="visually-hidden">תפריט נגישות</span>
-    </button>
-    <div class="a11y__panel" id="a11y-panel" role="region" aria-label="הגדרות נגישות" hidden>
-      <p class="a11y__heading">הגדרות נגישות</p>
-      <div class="a11y__group" role="group" aria-label="גודל טקסט">
-        <span class="a11y__label">גודל טקסט</span>
-        <div class="a11y__row">
-          <button type="button" data-a11y="font-down">א־</button>
-          <span class="a11y__value" aria-live="polite"></span>
-          <button type="button" data-a11y="font-up">א+</button>
-        </div>
-      </div>
-      <button type="button" class="a11y__opt" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
-      <button type="button" class="a11y__opt" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
-      <button type="button" class="a11y__opt" data-a11y="font" aria-pressed="false">גופן קריא</button>
-      <button type="button" class="a11y__opt" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
-      <button type="button" class="a11y__reset" data-a11y="reset">איפוס הגדרות</button>
-      <a class="a11y__statement" href="accessibility.html">להצהרת הנגישות</a>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
-  <script src="js/content.js" defer></script>
-  <script src="js/icons.js" defer></script>
-  <script src="js/a11y.js" defer></script>
-  <script src="js/main.js" defer></script>
 </body>
 </html>
