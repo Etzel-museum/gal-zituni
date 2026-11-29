@@ -193,6 +193,10 @@ main:focus { outline: none; }
 .card__icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: var(--green); color: #fff; margin-bottom: 16px; }
 .card__icon svg { width: 28px; height: 28px; }
 .card__title { font-size: 1.25rem; color: var(--green-dark); }
+.card__sub { display: block; font-family: var(--font-body); font-size: .95rem; font-weight: 700; color: var(--amber); margin-top: 2px; }
+.cards--3 { grid-template-columns: repeat(3, 1fr); }
+.method__intro { max-width: 760px; margin-bottom: 28px; }
+@media (max-width: 860px) { .cards--3 { grid-template-columns: 1fr; } }
 .card p { margin: 0; color: var(--muted); }
 
 /* תהליך */

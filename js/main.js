@@ -60,6 +60,18 @@
     return head('whyTrain', d, d.intro) + cards(d.items);
   };
 
+  R.method = function (d) {
+    if (!has(d.items) && !has(d.paragraphs)) return '';
+    return head('method', d) +
+      '<div class="prose method__intro">' + (d.paragraphs || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      '<ul class="cards cards--3">' + (d.items || []).map(function (it) {
+        return '<li class="card">' + (it.icon ? '<span class="card__icon">' + icon(it.icon) + '</span>' : '') +
+          '<h3 class="card__title">' + esc(it.title) + (has(it.subtitle) ? '<span class="card__sub">' + esc(it.subtitle) + '</span>' : '') + '</h3>' +
+          '<p>' + esc(it.text) + '</p></li>';
+      }).join('') + '</ul>' +
+      (d.link && /^https:\/\//.test(d.link.url) ? '<div class="section__cta"><a class="btn btn--outline" href="' + esc(d.link.url) + '"' + newTab + '>' + icon('link') + '<span>' + esc(d.link.label) + '</span>' + newTabSr + '</a></div>' : '');
+  };
+
   R.urban = function (d) {
     if (!has(d.items)) return '';
     return head('urban', d, d.intro) + draftNote(d.draftNote) + cards(d.items);
